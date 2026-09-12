@@ -190,22 +190,16 @@ Recent engineering themes include:
 
 <div align="center">
 
-<img height="170" src="https://github-readme-stats.vercel.app/api?username=Banisher2005&show_icons=true&theme=tokyonight&hide_border=true&include_all_commits=true&count_private=true&cache_seconds=86400"/>
-<img height="170" src="https://github-readme-stats.vercel.app/api/top-langs/?username=Banisher2005&layout=compact&theme=tokyonight&hide_border=true&cache_seconds=86400"/>
+<img width="95%" src="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=Banisher2005&theme=tokyonight"/>
+
+<br><br>
+
+<img height="180" src="https://github-profile-summary-cards.vercel.app/api/cards/stats?username=Banisher2005&theme=tokyonight"/>
+<img height="180" src="https://github-profile-summary-cards.vercel.app/api/cards/repos-per-language?username=Banisher2005&theme=tokyonight"/>
 
 <br><br>
 
 <img width="60%" src="https://streak-stats.demolab.com?user=Banisher2005&theme=tokyonight&hide_border=true"/>
-
-</div>
-
----
-
-## 📈 Contribution Activity
-
-<div align="center">
-
-<img width="95%" src="https://github-readme-activity-graph.vercel.app/graph?username=Banisher2005&theme=tokyo-night&hide_border=true&area=true&custom_title=Abhinav's%20Contribution%20Graph"/>
 
 </div>
 
