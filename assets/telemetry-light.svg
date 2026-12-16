@@ -53,14 +53,14 @@
   <rect x="340" y="19" width="6.5" height="12.5" rx="1" fill="#1a7f37" class="cursor">
     <animate attributeName="x" values="41.0;47.6;54.2;60.9;67.5;74.1;80.7;87.3;94.0;100.6;107.2;113.8;120.4;127.1;133.7;140.3;146.9;153.5;160.2;166.8;173.4;180.0;186.6;193.3;199.9;206.5;213.1;219.7;226.4;233.0;239.6;246.2;252.8;259.5;266.1;272.7;279.3;285.9;292.6;299.2;305.8;312.4;319.0;325.7;332.3;338.9" keyTimes="0.0000;0.0222;0.0444;0.0667;0.0889;0.1111;0.1333;0.1556;0.1778;0.2000;0.2222;0.2444;0.2667;0.2889;0.3111;0.3333;0.3556;0.3778;0.4000;0.4222;0.4444;0.4667;0.4889;0.5111;0.5333;0.5556;0.5778;0.6000;0.6222;0.6444;0.6667;0.6889;0.7111;0.7333;0.7556;0.7778;0.8000;0.8222;0.8444;0.8667;0.8889;0.9111;0.9333;0.9556;0.9778;1.0000" dur="1.05s" begin="0.1s" calcMode="discrete" fill="freeze"/>
   </rect>
-  <text x="836" y="29" text-anchor="end" class="mono" font-size="10.5" fill="#6e7781">updated 2026-12-16 16:27 UTC</text>
+  <text x="836" y="29" text-anchor="end" class="mono" font-size="10.5" fill="#6e7781">updated 2026-12-16 23:49 UTC</text>
   <line x1="24" y1="38" x2="836" y2="38" stroke="#e5e9ee" stroke-width="1"/>
 
   <!-- KPI Row -->
   <rect x="24" y="48" width="194" height="62" rx="6" fill="#f6f8fa" stroke="#e5e9ee" stroke-width="1"/>
   <text x="36" y="66" class="mono" font-size="10" fill="#6e7781">CONTRIBUTIONS (12M)</text>
-  <text x="36" y="89" class="mono" font-size="19" font-weight="700" fill="#1f2328">557</text>
-  <text x="36" y="103" class="mono" font-size="10" fill="#59636e">497 commits</text>
+  <text x="36" y="89" class="mono" font-size="19" font-weight="700" fill="#1f2328">563</text>
+  <text x="36" y="103" class="mono" font-size="10" fill="#59636e">503 commits</text>
   <rect x="230" y="48" width="194" height="62" rx="6" fill="#f6f8fa" stroke="#e5e9ee" stroke-width="1"/>
   <text x="242" y="66" class="mono" font-size="10" fill="#6e7781">PUBLIC REPOS</text>
   <text x="242" y="89" class="mono" font-size="19" font-weight="700" fill="#1f2328">25</text>
@@ -71,38 +71,38 @@
   <text x="448" y="103" class="mono" font-size="10" fill="#59636e">longest 8d</text>
   <rect x="642" y="48" width="194" height="62" rx="6" fill="#f6f8fa" stroke="#e5e9ee" stroke-width="1"/>
   <text x="654" y="66" class="mono" font-size="10" fill="#6e7781">ACTIVE DAYS (26W)</text>
-  <text x="654" y="89" class="mono" font-size="19" font-weight="700" fill="#1f2328">45/182</text>
+  <text x="654" y="89" class="mono" font-size="19" font-weight="700" fill="#1f2328">46/182</text>
   <text x="654" y="103" class="mono" font-size="10" fill="#59636e">peak 72/day</text>
 
   <!-- Left Panel: Language Breakdown -->
   <text x="24" y="135" class="mono" font-size="11" font-weight="600" fill="#59636e">CODEBASE LANGUAGES (BY BYTES)</text>
   <rect x="24" y="144" width="376" height="9" rx="4" fill="#eaeef2"/>
   <g clip-path="url(#lang-bar-clip-light)">
-    <rect x="24.0" y="144" width="164.6" height="9" rx="4" fill="#0969da"/>
-    <rect x="188.6" y="144" width="87.6" height="9" fill="#1a7f37"/>
-    <rect x="276.2" y="144" width="54.7" height="9" fill="#9a6700"/>
-    <rect x="330.9" y="144" width="29.3" height="9" fill="#8250df"/>
-    <rect x="360.2" y="144" width="20.2" height="9" fill="#1b7c83"/>
-    <rect x="380.3" y="144" width="19.7" height="9" rx="4" fill="#6e7781"/>
+    <rect x="24.0" y="144" width="154.2" height="9" rx="4" fill="#0969da"/>
+    <rect x="178.2" y="144" width="87.7" height="9" fill="#1a7f37"/>
+    <rect x="266.0" y="144" width="56.4" height="9" fill="#9a6700"/>
+    <rect x="322.3" y="144" width="27.4" height="9" fill="#8250df"/>
+    <rect x="349.7" y="144" width="27.0" height="9" fill="#1b7c83"/>
+    <rect x="376.7" y="144" width="23.3" height="9" rx="4" fill="#6e7781"/>
   </g>
   <rect x="24" y="166" width="8" height="8" rx="2" fill="#0969da"/>
   <text x="39" y="174" class="mono" font-size="11.5" fill="#1f2328">Python</text>
-  <text x="198" y="174" text-anchor="end" class="mono" font-size="11.5" fill="#59636e">43.8%</text>
+  <text x="198" y="174" text-anchor="end" class="mono" font-size="11.5" fill="#59636e">41.0%</text>
   <rect x="216" y="166" width="8" height="8" rx="2" fill="#1a7f37"/>
   <text x="231" y="174" class="mono" font-size="11.5" fill="#1f2328">TypeScript</text>
   <text x="390" y="174" text-anchor="end" class="mono" font-size="11.5" fill="#59636e">23.3%</text>
   <rect x="24" y="190" width="8" height="8" rx="2" fill="#9a6700"/>
   <text x="39" y="198" class="mono" font-size="11.5" fill="#1f2328">Rust</text>
-  <text x="198" y="198" text-anchor="end" class="mono" font-size="11.5" fill="#59636e">14.5%</text>
+  <text x="198" y="198" text-anchor="end" class="mono" font-size="11.5" fill="#59636e">15.0%</text>
   <rect x="216" y="190" width="8" height="8" rx="2" fill="#8250df"/>
   <text x="231" y="198" class="mono" font-size="11.5" fill="#1f2328">C++</text>
-  <text x="390" y="198" text-anchor="end" class="mono" font-size="11.5" fill="#59636e">7.8%</text>
+  <text x="390" y="198" text-anchor="end" class="mono" font-size="11.5" fill="#59636e">7.3%</text>
   <rect x="24" y="214" width="8" height="8" rx="2" fill="#1b7c83"/>
-  <text x="39" y="222" class="mono" font-size="11.5" fill="#1f2328">Svelte</text>
-  <text x="198" y="222" text-anchor="end" class="mono" font-size="11.5" fill="#59636e">5.4%</text>
+  <text x="39" y="222" class="mono" font-size="11.5" fill="#1f2328">JavaScript</text>
+  <text x="198" y="222" text-anchor="end" class="mono" font-size="11.5" fill="#59636e">7.2%</text>
   <rect x="216" y="214" width="8" height="8" rx="2" fill="#6e7781"/>
-  <text x="231" y="222" class="mono" font-size="11.5" fill="#1f2328">JavaScript</text>
-  <text x="390" y="222" text-anchor="end" class="mono" font-size="11.5" fill="#59636e">5.2%</text>
+  <text x="231" y="222" class="mono" font-size="11.5" fill="#1f2328">HTML</text>
+  <text x="390" y="222" text-anchor="end" class="mono" font-size="11.5" fill="#59636e">6.2%</text>
 
   <!-- Right Panel: 26-Week Contribution Grid -->
   <line x1="416" y1="126" x2="416" y2="238" stroke="#e5e9ee" stroke-width="1"/>
@@ -259,7 +259,7 @@
   <rect x="744.0" y="171.0" width="12" height="10.5" rx="2" fill="#ebedf0"/>
   <rect x="744.0" y="184.5" width="12" height="10.5" rx="2" fill="#9be9a8"/>
   <rect x="744.0" y="198.0" width="12" height="10.5" rx="2" fill="#9be9a8"/>
-  <rect x="744.0" y="211.5" width="12" height="10.5" rx="2" fill="#ebedf0"/>
+  <rect x="744.0" y="211.5" width="12" height="10.5" rx="2" fill="#9be9a8"/>
   <rect x="744.0" y="225.0" width="12" height="10.5" rx="2" fill="#9be9a8"/>
   <rect x="759.5" y="144.0" width="12" height="10.5" rx="2" fill="#ebedf0"/>
   <rect x="759.5" y="157.5" width="12" height="10.5" rx="2" fill="#9be9a8"/>
