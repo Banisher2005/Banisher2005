@@ -260,12 +260,156 @@ def esc(text: str) -> str:
     return html.escape(text, quote=True)
 
 
+def build_type_once_smil(
+    text: str,
+    x_start: float,
+    char_w: float,
+    start_s: float,
+    dur_s: float,
+) -> tuple[str, str, str]:
+    """Return (clip_width_values, cursor_x_values, key_times) for discrete per-char typing."""
+    n = len(text)
+    if n == 0:
+        return "0", f"{x_start:.1f}", "0"
+    widths: list[str] = []
+    cursors: list[str] = []
+    times: list[str] = []
+    for i in range(n + 1):
+        w = i * char_w
+        clip_w = (w + 8.0) if i == n else w
+        widths.append(f"{clip_w:.1f}")
+        cursors.append(f"{x_start + w + 3:.1f}")
+        times.append(f"{i / n:.4f}")
+    return ";".join(widths), ";".join(cursors), ";".join(times)
+
+
+def build_typing_loop_smil(
+    lines: list[str],
+    x_start: float,
+    char_w: float,
+    slot_s: float = 4.6,
+) -> tuple[float, list[tuple[str, str, str, str]], str, str]:
+    """
+    Build synchronized discrete SMIL keyframes for N rotating typed lines + one tracking cursor.
+    Returns:
+      total_dur_s,
+      per_line: list of (width_values, width_keytimes, opacity_values, opacity_keytimes),
+      cursor_x_values,
+      cursor_keytimes
+    """
+    total_s = slot_s * len(lines)
+    type_dur = 1.15
+    hold_dur = 2.55
+    erase_dur = 0.60
+
+    per_line: list[tuple[str, str, str, str]] = []
+    cursor_events: list[tuple[float, float]] = [(0.0, x_start + 3.0)]
+
+    for idx, line in enumerate(lines):
+        t0 = idx * slot_s
+        n = max(1, len(line))
+
+        w_vals: list[str] = ["0.0"]
+        w_kt: list[str] = ["0.0000"]
+
+        # Type forward character-by-character
+        for i in range(n + 1):
+            t = t0 + (type_dur * i / n)
+            w = i * char_w
+            clip_w = (w + 8.0) if i == n else w
+            frac = min(0.9999, t / total_s)
+            if not (idx == 0 and i == 0):
+                w_vals.append(f"{clip_w:.1f}")
+                w_kt.append(f"{frac:.4f}")
+            cursor_events.append((frac, x_start + w + 3.0))
+
+        # Erase backward character-by-character
+        erase_start = t0 + type_dur + hold_dur
+        for i in range(n - 1, -1, -1):
+            t = erase_start + (erase_dur * (n - i) / n)
+            w = i * char_w
+            frac = min(0.9999, t / total_s)
+            w_vals.append(f"{w:.1f}")
+            w_kt.append(f"{frac:.4f}")
+            cursor_events.append((frac, x_start + w + 3.0))
+
+        # Ensure keyTimes end at 1.0
+        w_vals.append("0.0")
+        w_kt.append("1.0000")
+
+        # Opacity window strictly during this line's slot
+        slot_start_f = t0 / total_s
+        slot_end_f = min(0.9999, (erase_start + erase_dur + 0.05) / total_s)
+        if idx == 0:
+            op_vals = "1;0;0"
+            op_kt = f"0.0000;{slot_end_f:.4f};1.0000"
+        else:
+            op_vals = "0;1;0;0"
+            op_kt = f"0.0000;{slot_start_f:.4f};{slot_end_f:.4f};1.0000"
+
+        per_line.append((";".join(w_vals), ";".join(w_kt), op_vals, op_kt))
+
+    # Deduplicate monotonic keyTimes for cursor
+    dedup_t: list[str] = []
+    dedup_x: list[str] = []
+    last_t = -1.0
+    for frac, cx in cursor_events:
+        if frac <= last_t:
+            if dedup_x:
+                dedup_x[-1] = f"{cx:.1f}"
+            continue
+        dedup_t.append(f"{frac:.4f}")
+        dedup_x.append(f"{cx:.1f}")
+        last_t = frac
+    if dedup_t[-1] != "1.0000":
+        dedup_t.append("1.0000")
+        dedup_x.append(f"{x_start + 3.0:.1f}")
+
+    return total_s, per_line, ";".join(dedup_x), ";".join(dedup_t)
+
+
 def render_hero_svg(theme_name: str, stats: dict) -> str:
     t = THEMES[theme_name]
     active_repos = ", ".join(stats["active_repos"][:3]) if stats["active_repos"] else "Banix, BanDrop"
-    status_text = f"shipping in {truncate(active_repos, 40)}"
-    # Monospace 11.5px (~6.35px/char) — place blinking block cursor cleanly right after text
-    cursor_x = min(464, int(84 + len(status_text) * 6.38 + 4))
+    status_lines = [
+        f"shipping in {truncate(active_repos, 38)}",
+        "building Rust & C++ desktop runtimes",
+        "researching ML for ECG & exoplanet data",
+        "engineering local AI & streaming RAG",
+    ]
+    # Monospace 11.5px (~6.38px/char)
+    char_w = 6.38
+    status_x = 84.0
+    loop_dur, line_anims, cursor_x_vals, cursor_kt = build_typing_loop_smil(
+        status_lines, x_start=status_x, char_w=char_w, slot_s=4.6
+    )
+
+    # Top command one-shot typing (`whoami --verbose`)
+    whoami_cmd = "whoami --verbose"
+    who_w_vals, _, who_kt = build_type_once_smil(whoami_cmd, x_start=42.0, char_w=6.62, start_s=0.08, dur_s=0.65)
+    who_final_w = len(whoami_cmd) * 6.62 + 4
+
+    clip_defs: list[str] = []
+    status_text_nodes: list[str] = []
+    for idx, (line, (w_vals, w_kt, op_vals, op_kt)) in enumerate(zip(status_lines, line_anims)):
+        final_w = len(line) * char_w + 4
+        init_w = final_w if idx == 0 else 0.0
+        init_op = "1" if idx == 0 else "0"
+        clip_defs.append(
+            f'    <clipPath id="status-clip-{theme_name}-{idx}">\n'
+            f'      <rect x="{status_x:.0f}" y="194" width="{init_w:.1f}" height="20">\n'
+            f'        <animate attributeName="width" values="{w_vals}" keyTimes="{w_kt}" dur="{loop_dur:.1f}s" calcMode="discrete" repeatCount="indefinite"/>\n'
+            f'      </rect>\n'
+            f'    </clipPath>'
+        )
+        status_text_nodes.append(
+            f'  <text x="{status_x:.0f}" y="208" class="mono" font-size="11.5" fill="{t["text"]}" opacity="{init_op}" clip-path="url(#status-clip-{theme_name}-{idx})">'
+            f'{esc(line)}'
+            f'<animate attributeName="opacity" values="{op_vals}" keyTimes="{op_kt}" dur="{loop_dur:.1f}s" calcMode="discrete" repeatCount="indefinite"/>'
+            f'</text>'
+        )
+
+    fallback_cursor_x = int(status_x + len(status_lines[0]) * char_w + 4)
     updated_str = stats["updated_utc"]
 
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 226" width="860" height="226" role="img" aria-label="Abhinav Kumar CLI Profile Header">
@@ -307,6 +451,12 @@ def render_hero_svg(theme_name: str, stats: dict) -> str:
         <animate attributeName="width" from="0" to="326" dur="0.7s" fill="freeze" calcMode="spline" keySplines="0.22 1 0.36 1" keyTimes="0;1"/>
       </rect>
     </clipPath>
+    <clipPath id="whoami-clip-{theme_name}">
+      <rect x="42" y="50" width="{who_final_w:.1f}" height="20">
+        <animate attributeName="width" values="{who_w_vals}" keyTimes="{who_kt}" dur="0.65s" begin="0.05s" calcMode="discrete" fill="freeze"/>
+      </rect>
+    </clipPath>
+{chr(10).join(clip_defs)}
   </defs>
 
   <!-- Outer Terminal Frame -->
@@ -331,7 +481,7 @@ def render_hero_svg(theme_name: str, stats: dict) -> str:
 
   <!-- Left Column: Identity Block -->
   <text x="28" y="64" class="mono" font-size="12" fill="{t['green']}">$</text>
-  <text x="42" y="64" class="mono" font-size="12" fill="{t['muted']}">whoami --verbose</text>
+  <text x="42" y="64" class="mono" font-size="12" fill="{t['muted']}" clip-path="url(#whoami-clip-{theme_name})">{whoami_cmd}</text>
 
   <text x="28" y="106" class="sans" font-size="30" font-weight="700" letter-spacing="-0.6" fill="{t['text']}">Abhinav Kumar</text>
   <text x="28" y="131" class="mono" font-size="13" fill="{t['accent']}">@Banisher2005</text>
@@ -340,10 +490,12 @@ def render_hero_svg(theme_name: str, stats: dict) -> str:
   <text x="28" y="162" class="sans" font-size="13.5" fill="{t['muted']}">Systems software, local AI tooling, and applied ML research.</text>
   <text x="28" y="183" class="sans" font-size="13" fill="{t['subtle']}">Windows/Linux runtimes, Rust &amp; C++ utilities, and PyTorch models.</text>
 
-  <!-- Bottom prompt with blinking terminal cursor -->
+  <!-- Bottom rotating typed prompt with tracking terminal cursor -->
   <text x="28" y="208" class="mono" font-size="11.5" fill="{t['subtle']}">status:</text>
-  <text x="84" y="208" class="mono" font-size="11.5" fill="{t['text']}">{esc(status_text)}</text>
-  <rect x="{cursor_x}" y="197.5" width="6.5" height="12.5" rx="1" fill="{t['accent']}" class="cursor"/>
+{chr(10).join(status_text_nodes)}
+  <rect x="{fallback_cursor_x}" y="197.5" width="6.5" height="12.5" rx="1" fill="{t['accent']}" class="cursor">
+    <animate attributeName="x" values="{cursor_x_vals}" keyTimes="{cursor_kt}" dur="{loop_dur:.1f}s" calcMode="discrete" repeatCount="indefinite"/>
+  </rect>
 
   <!-- Vertical Separator with traveling accent highlight -->
   <line x1="484" y1="50" x2="484" y2="208" stroke="{t['divider']}" stroke-width="1"/>
@@ -486,8 +638,13 @@ def render_telemetry_svg(theme_name: str, stats: dict) -> str:
     )
 
     cmd_text = f"gh telemetry --user {USERNAME} --window 26w"
-    # Bold monospace 12px is ~6.6px/char — place blinking cursor directly after command
-    cmd_cursor_x = int(38 + len(cmd_text) * 6.62 + 5)
+    # Bold monospace 12px is ~6.62px/char — type out command on load with tracking green cursor
+    cmd_char_w = 6.62
+    cmd_w_vals, cmd_cx_vals, cmd_kt = build_type_once_smil(
+        cmd_text, x_start=38.0, char_w=cmd_char_w, start_s=0.1, dur_s=1.05
+    )
+    cmd_final_w = len(cmd_text) * cmd_char_w + 4
+    cmd_cursor_x = int(38 + len(cmd_text) * cmd_char_w + 5)
 
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 256" width="860" height="256" role="img" aria-label="GitHub Telemetry and 26-Week Activity Heatmap">
   <title>Banisher2005 — Live GitHub Telemetry</title>
@@ -516,6 +673,11 @@ def render_telemetry_svg(theme_name: str, stats: dict) -> str:
         .grid-sweep {{ opacity: 0; }}
       }}
     </style>
+    <clipPath id="cmd-clip-{theme_name}">
+      <rect x="38" y="14" width="{cmd_final_w:.1f}" height="20">
+        <animate attributeName="width" values="{cmd_w_vals}" keyTimes="{cmd_kt}" dur="1.05s" begin="0.1s" calcMode="discrete" fill="freeze"/>
+      </rect>
+    </clipPath>
     <clipPath id="lang-bar-clip-{theme_name}">
       <rect x="{bar_x}" y="{bar_y}" width="{bar_w}" height="{bar_h}" rx="4">
         <animate attributeName="width" from="0" to="{bar_w}" dur="0.9s" fill="freeze" calcMode="spline" keySplines="0.22 1 0.36 1" keyTimes="0;1"/>
@@ -535,8 +697,10 @@ def render_telemetry_svg(theme_name: str, stats: dict) -> str:
 
   <!-- Panel Header -->
   <text x="24" y="29" class="mono" font-size="12" fill="{t['green']}">$</text>
-  <text x="38" y="29" class="mono" font-size="12" fill="{t['text']}" font-weight="600">{esc(cmd_text)}</text>
-  <rect x="{cmd_cursor_x}" y="19" width="6.5" height="12.5" rx="1" fill="{t['green']}" class="cursor"/>
+  <text x="38" y="29" class="mono" font-size="12" fill="{t['text']}" font-weight="600" clip-path="url(#cmd-clip-{theme_name})">{esc(cmd_text)}</text>
+  <rect x="{cmd_cursor_x}" y="19" width="6.5" height="12.5" rx="1" fill="{t['green']}" class="cursor">
+    <animate attributeName="x" values="{cmd_cx_vals}" keyTimes="{cmd_kt}" dur="1.05s" begin="0.1s" calcMode="discrete" fill="freeze"/>
+  </rect>
   <text x="836" y="29" text-anchor="end" class="mono" font-size="10.5" fill="{t['subtle']}">updated {esc(stats['updated_utc'])}</text>
   <line x1="24" y1="38" x2="836" y2="38" stroke="{t['divider']}" stroke-width="1"/>
 
