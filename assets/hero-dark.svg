@@ -4,7 +4,39 @@
     <style>
       .mono { font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace; }
       .sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; }
+
+      @keyframes blink {
+        0%, 49% { opacity: 1; }
+        50%, 100% { opacity: 0; }
+      }
+      @keyframes beamDrop {
+        0% { transform: translateY(-28px); opacity: 0; }
+        15% { opacity: 0.95; }
+        82% { opacity: 0.95; }
+        100% { transform: translateY(158px); opacity: 0; }
+      }
+
+      .cursor { animation: blink 1.05s steps(1, end) infinite; }
+      .divider-beam { animation: beamDrop 5.2s ease-in-out 0.6s infinite; }
+
+      @media (prefers-reduced-motion: reduce) {
+        .cursor, .divider-beam { animation: none !important; }
+        .divider-beam { opacity: 0; }
+      }
     </style>
+    <linearGradient id="beam-grad-dark" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#58a6ff" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#58a6ff" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#58a6ff" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="divider-clip-dark">
+      <rect x="482" y="50" width="4" height="158"/>
+    </clipPath>
+    <clipPath id="sys-rule-clip-dark">
+      <rect x="506" y="72" width="326" height="4">
+        <animate attributeName="width" from="0" to="326" dur="0.7s" fill="freeze" calcMode="spline" keySplines="0.22 1 0.36 1" keyTimes="0;1"/>
+      </rect>
+    </clipPath>
   </defs>
 
   <!-- Outer Terminal Frame -->
@@ -20,8 +52,12 @@
   <circle cx="54" cy="18" r="4.2" fill="none" stroke="#6e7681" stroke-width="1.2"/>
 
   <text x="74" y="21.5" class="mono" font-size="11.5" fill="#8b949e">banisher@github: ~/profile</text>
+  <circle cx="678" cy="18" r="3.5" fill="none" stroke="#3fb950" stroke-width="1.2">
+    <animate attributeName="r" values="3.5;9.5;9.5" keyTimes="0;0.7;1" dur="2.6s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0.78;0;0" keyTimes="0;0.7;1" dur="2.6s" repeatCount="indefinite"/>
+  </circle>
   <circle cx="678" cy="18" r="3.5" fill="#3fb950"/>
-  <text x="838" y="21.5" text-anchor="end" class="mono" font-size="11" fill="#6e7681">sync 2026-12-16 15:59 UTC</text>
+  <text x="838" y="21.5" text-anchor="end" class="mono" font-size="11" fill="#6e7681">sync 2026-12-16 16:12 UTC</text>
 
   <!-- Left Column: Identity Block -->
   <text x="28" y="64" class="mono" font-size="12" fill="#3fb950">$</text>
@@ -34,17 +70,21 @@
   <text x="28" y="162" class="sans" font-size="13.5" fill="#8b949e">Systems software, local AI tooling, and applied ML research.</text>
   <text x="28" y="183" class="sans" font-size="13" fill="#6e7681">Windows/Linux runtimes, Rust &amp; C++ utilities, and PyTorch models.</text>
 
-  <!-- Bottom prompt cursor -->
+  <!-- Bottom prompt with blinking terminal cursor -->
   <text x="28" y="208" class="mono" font-size="11.5" fill="#6e7681">status:</text>
   <text x="84" y="208" class="mono" font-size="11.5" fill="#e6edf3">shipping in Sentinel, Banix, Exoplanet-XAI</text>
+  <rect x="355" y="197.5" width="6.5" height="12.5" rx="1" fill="#58a6ff" class="cursor"/>
 
-  <!-- Vertical Separator -->
+  <!-- Vertical Separator with traveling accent highlight -->
   <line x1="484" y1="50" x2="484" y2="208" stroke="#21262d" stroke-width="1"/>
+  <g clip-path="url(#divider-clip-dark)">
+    <rect x="483.25" y="50" width="1.5" height="32" fill="url(#beam-grad-dark)" class="divider-beam"/>
+  </g>
 
   <!-- Right Column: Neofetch System Spec -->
   <text x="506" y="64" class="mono" font-size="11.5" font-weight="600" fill="#e6edf3">sys.info</text>
   <text x="572" y="64" class="mono" font-size="11" fill="#6e7681">// live telemetry</text>
-  <line x1="506" y1="74" x2="832" y2="74" stroke="#21262d" stroke-width="1"/>
+  <line x1="506" y1="74" x2="832" y2="74" stroke="#21262d" stroke-width="1" clip-path="url(#sys-rule-clip-dark)"/>
 
   <text x="506" y="96" class="mono" font-size="12" fill="#58a6ff">focus</text>
   <text x="592" y="96" class="mono" font-size="12" fill="#e6edf3">systems, local-ai, deep-learning</text>

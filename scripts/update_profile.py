@@ -263,6 +263,9 @@ def esc(text: str) -> str:
 def render_hero_svg(theme_name: str, stats: dict) -> str:
     t = THEMES[theme_name]
     active_repos = ", ".join(stats["active_repos"][:3]) if stats["active_repos"] else "Banix, BanDrop"
+    status_text = f"shipping in {truncate(active_repos, 40)}"
+    # Monospace 11.5px (~6.35px/char) — place blinking block cursor cleanly right after text
+    cursor_x = min(464, int(84 + len(status_text) * 6.38 + 4))
     updated_str = stats["updated_utc"]
 
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 226" width="860" height="226" role="img" aria-label="Abhinav Kumar CLI Profile Header">
@@ -271,7 +274,39 @@ def render_hero_svg(theme_name: str, stats: dict) -> str:
     <style>
       .mono {{ font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace; }}
       .sans {{ font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; }}
+
+      @keyframes blink {{
+        0%, 49% {{ opacity: 1; }}
+        50%, 100% {{ opacity: 0; }}
+      }}
+      @keyframes beamDrop {{
+        0% {{ transform: translateY(-28px); opacity: 0; }}
+        15% {{ opacity: 0.95; }}
+        82% {{ opacity: 0.95; }}
+        100% {{ transform: translateY(158px); opacity: 0; }}
+      }}
+
+      .cursor {{ animation: blink 1.05s steps(1, end) infinite; }}
+      .divider-beam {{ animation: beamDrop 5.2s ease-in-out 0.6s infinite; }}
+
+      @media (prefers-reduced-motion: reduce) {{
+        .cursor, .divider-beam {{ animation: none !important; }}
+        .divider-beam {{ opacity: 0; }}
+      }}
     </style>
+    <linearGradient id="beam-grad-{theme_name}" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="{t['accent']}" stop-opacity="0"/>
+      <stop offset="50%" stop-color="{t['accent']}" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="{t['accent']}" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="divider-clip-{theme_name}">
+      <rect x="482" y="50" width="4" height="158"/>
+    </clipPath>
+    <clipPath id="sys-rule-clip-{theme_name}">
+      <rect x="506" y="72" width="326" height="4">
+        <animate attributeName="width" from="0" to="326" dur="0.7s" fill="freeze" calcMode="spline" keySplines="0.22 1 0.36 1" keyTimes="0;1"/>
+      </rect>
+    </clipPath>
   </defs>
 
   <!-- Outer Terminal Frame -->
@@ -287,6 +322,10 @@ def render_hero_svg(theme_name: str, stats: dict) -> str:
   <circle cx="54" cy="18" r="4.2" fill="none" stroke="{t['subtle']}" stroke-width="1.2"/>
 
   <text x="74" y="21.5" class="mono" font-size="11.5" fill="{t['muted']}">banisher@github: ~/profile</text>
+  <circle cx="678" cy="18" r="3.5" fill="none" stroke="{t['green']}" stroke-width="1.2">
+    <animate attributeName="r" values="3.5;9.5;9.5" keyTimes="0;0.7;1" dur="2.6s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0.78;0;0" keyTimes="0;0.7;1" dur="2.6s" repeatCount="indefinite"/>
+  </circle>
   <circle cx="678" cy="18" r="3.5" fill="{t['green']}"/>
   <text x="838" y="21.5" text-anchor="end" class="mono" font-size="11" fill="{t['subtle']}">sync {esc(updated_str)}</text>
 
@@ -301,17 +340,21 @@ def render_hero_svg(theme_name: str, stats: dict) -> str:
   <text x="28" y="162" class="sans" font-size="13.5" fill="{t['muted']}">Systems software, local AI tooling, and applied ML research.</text>
   <text x="28" y="183" class="sans" font-size="13" fill="{t['subtle']}">Windows/Linux runtimes, Rust &amp; C++ utilities, and PyTorch models.</text>
 
-  <!-- Bottom prompt cursor -->
+  <!-- Bottom prompt with blinking terminal cursor -->
   <text x="28" y="208" class="mono" font-size="11.5" fill="{t['subtle']}">status:</text>
-  <text x="84" y="208" class="mono" font-size="11.5" fill="{t['text']}">shipping in {esc(truncate(active_repos, 42))}</text>
+  <text x="84" y="208" class="mono" font-size="11.5" fill="{t['text']}">{esc(status_text)}</text>
+  <rect x="{cursor_x}" y="197.5" width="6.5" height="12.5" rx="1" fill="{t['accent']}" class="cursor"/>
 
-  <!-- Vertical Separator -->
+  <!-- Vertical Separator with traveling accent highlight -->
   <line x1="484" y1="50" x2="484" y2="208" stroke="{t['divider']}" stroke-width="1"/>
+  <g clip-path="url(#divider-clip-{theme_name})">
+    <rect x="483.25" y="50" width="1.5" height="32" fill="url(#beam-grad-{theme_name})" class="divider-beam"/>
+  </g>
 
   <!-- Right Column: Neofetch System Spec -->
   <text x="506" y="64" class="mono" font-size="11.5" font-weight="600" fill="{t['text']}">sys.info</text>
   <text x="572" y="64" class="mono" font-size="11" fill="{t['subtle']}">// live telemetry</text>
-  <line x1="506" y1="74" x2="832" y2="74" stroke="{t['divider']}" stroke-width="1"/>
+  <line x1="506" y1="74" x2="832" y2="74" stroke="{t['divider']}" stroke-width="1" clip-path="url(#sys-rule-clip-{theme_name})"/>
 
   <text x="506" y="96" class="mono" font-size="12" fill="{t['accent']}">focus</text>
   <text x="592" y="96" class="mono" font-size="12" fill="{t['text']}">systems, local-ai, deep-learning</text>
@@ -359,13 +402,14 @@ def render_telemetry_svg(theme_name: str, stats: dict) -> str:
             f'  <text x="{x + 12}" y="103" class="mono" font-size="10" fill="{t["muted"]}">{esc(sub)}</text>'
         )
 
-    # Stacked language distribution bar + 2-column legend
+    # Stacked language distribution bar (animated reveal via SMIL clipPath width) + 2-column legend
     bar_x = 24
     bar_y = 144
     bar_w = 376
     bar_h = 9
     bar_parts: list[str] = [
-        f'  <rect x="{bar_x}" y="{bar_y}" width="{bar_w}" height="{bar_h}" rx="4" fill="{t["bar_bg"]}"/>'
+        f'  <rect x="{bar_x}" y="{bar_y}" width="{bar_w}" height="{bar_h}" rx="4" fill="{t["bar_bg"]}"/>',
+        f'  <g clip-path="url(#lang-bar-clip-{theme_name})">',
     ]
     cursor_x = float(bar_x)
     for i, (lang_name, pct) in enumerate(langs):
@@ -375,9 +419,10 @@ def render_telemetry_svg(theme_name: str, stats: dict) -> str:
         color = t["lang_palette"][i % len(t["lang_palette"])]
         rx_attr = ' rx="4"' if i == 0 or i == len(langs) - 1 else ""
         bar_parts.append(
-            f'  <rect x="{cursor_x:.1f}" y="{bar_y}" width="{seg_w:.1f}" height="{bar_h}"{rx_attr} fill="{color}"/>'
+            f'    <rect x="{cursor_x:.1f}" y="{bar_y}" width="{seg_w:.1f}" height="{bar_h}"{rx_attr} fill="{color}"/>'
         )
         cursor_x += seg_w
+    bar_parts.append("  </g>")
 
     legend_parts: list[str] = []
     for i, (lang_name, pct) in enumerate(langs):
@@ -392,7 +437,7 @@ def render_telemetry_svg(theme_name: str, stats: dict) -> str:
             f'  <text x="{lx + 174}" y="{ly}" text-anchor="end" class="mono" font-size="11.5" fill="{t["muted"]}">{pct:.1f}%</text>'
         )
 
-    # 26-week contribution heatmap (right panel)
+    # 26-week contribution heatmap (always visible at t=0 + ambient living pulse on active cells + subtle scanline)
     grid_x = 434
     grid_y = 144
     cell = 12
@@ -417,9 +462,16 @@ def render_telemetry_svg(theme_name: str, stats: dict) -> str:
                 lvl = 4
             cx = grid_x + w_idx * step
             cy = grid_y + d_idx * 13.5
-            heat_parts.append(
-                f'  <rect x="{cx:.1f}" y="{cy:.1f}" width="{cell}" height="10.5" rx="2" fill="{t["heat"][lvl]}"/>'
-            )
+            if lvl >= 3:
+                phase = ((w_idx * 7 + d_idx) % 9) * 0.35
+                heat_parts.append(
+                    f'  <rect x="{cx:.1f}" y="{cy:.1f}" width="{cell}" height="10.5" rx="2" fill="{t["heat"][lvl]}" '
+                    f'class="hot-cell" style="animation-delay:{phase:.2f}s"/>'
+                )
+            else:
+                heat_parts.append(
+                    f'  <rect x="{cx:.1f}" y="{cy:.1f}" width="{cell}" height="10.5" rx="2" fill="{t["heat"][lvl]}"/>'
+                )
 
     # Legend dots for heatmap
     heat_legend_parts: list[str] = [
@@ -433,19 +485,58 @@ def render_telemetry_svg(theme_name: str, stats: dict) -> str:
         f'  <text x="816" y="135" class="mono" font-size="9.5" fill="{t["subtle"]}">more</text>'
     )
 
+    cmd_text = f"gh telemetry --user {USERNAME} --window 26w"
+    # Bold monospace 12px is ~6.6px/char — place blinking cursor directly after command
+    cmd_cursor_x = int(38 + len(cmd_text) * 6.62 + 5)
+
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 256" width="860" height="256" role="img" aria-label="GitHub Telemetry and 26-Week Activity Heatmap">
   <title>Banisher2005 — Live GitHub Telemetry</title>
   <defs>
     <style>
       .mono {{ font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace; }}
+      @keyframes blink {{
+        0%, 49% {{ opacity: 1; }}
+        50%, 100% {{ opacity: 0; }}
+      }}
+      @keyframes cellPulse {{
+        0%, 100% {{ opacity: 1; }}
+        50% {{ opacity: 0.52; }}
+      }}
+      @keyframes gridSweep {{
+        0% {{ transform: translateX(-60px); opacity: 0; }}
+        10% {{ opacity: 1; }}
+        85% {{ opacity: 1; }}
+        100% {{ transform: translateX(420px); opacity: 0; }}
+      }}
+      .cursor {{ animation: blink 1.1s steps(1, end) infinite; }}
+      .hot-cell {{ animation: cellPulse 3.4s ease-in-out infinite; }}
+      .grid-sweep {{ animation: gridSweep 7.5s ease-in-out 1s infinite; }}
+      @media (prefers-reduced-motion: reduce) {{
+        .cursor, .hot-cell, .grid-sweep {{ animation: none !important; }}
+        .grid-sweep {{ opacity: 0; }}
+      }}
     </style>
+    <clipPath id="lang-bar-clip-{theme_name}">
+      <rect x="{bar_x}" y="{bar_y}" width="{bar_w}" height="{bar_h}" rx="4">
+        <animate attributeName="width" from="0" to="{bar_w}" dur="0.9s" fill="freeze" calcMode="spline" keySplines="0.22 1 0.36 1" keyTimes="0;1"/>
+      </rect>
+    </clipPath>
+    <linearGradient id="sweep-grad-{theme_name}" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="{t['green']}" stop-opacity="0"/>
+      <stop offset="50%" stop-color="{t['green']}" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="{t['green']}" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="heatmap-clip-{theme_name}">
+      <rect x="434" y="144" width="402" height="94" rx="2"/>
+    </clipPath>
   </defs>
 
   <rect x="1" y="1" width="858" height="254" rx="10" fill="{t['canvas']}" stroke="{t['border']}" stroke-width="1"/>
 
   <!-- Panel Header -->
   <text x="24" y="29" class="mono" font-size="12" fill="{t['green']}">$</text>
-  <text x="38" y="29" class="mono" font-size="12" fill="{t['text']}" font-weight="600">gh telemetry --user {esc(USERNAME)} --window 26w</text>
+  <text x="38" y="29" class="mono" font-size="12" fill="{t['text']}" font-weight="600">{esc(cmd_text)}</text>
+  <rect x="{cmd_cursor_x}" y="19" width="6.5" height="12.5" rx="1" fill="{t['green']}" class="cursor"/>
   <text x="836" y="29" text-anchor="end" class="mono" font-size="10.5" fill="{t['subtle']}">updated {esc(stats['updated_utc'])}</text>
   <line x1="24" y1="38" x2="836" y2="38" stroke="{t['divider']}" stroke-width="1"/>
 
@@ -462,6 +553,9 @@ def render_telemetry_svg(theme_name: str, stats: dict) -> str:
   <text x="434" y="135" class="mono" font-size="11" font-weight="600" fill="{t['muted']}">CONTRIBUTION PULSE (LAST 26 WEEKS)</text>
 {chr(10).join(heat_legend_parts)}
 {chr(10).join(heat_parts)}
+  <g clip-path="url(#heatmap-clip-{theme_name})">
+    <rect x="434" y="144" width="48" height="94" fill="url(#sweep-grad-{theme_name})" class="grid-sweep"/>
+  </g>
 </svg>
 """
 
