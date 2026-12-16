@@ -1,240 +1,78 @@
-# Abhinav Kumar
-
 <div align="center">
-
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0d1117,100:1f6feb&height=220&section=header&text=Abhinav%20Kumar&fontSize=48&fontColor=ffffff&animation=fadeIn&fontAlignY=38&desc=AI%20Researcher%20%E2%80%A2%20Full%20Stack%20Developer%20%E2%80%A2%20CSE%20Student&descAlignY=60" width="100%"/>
-
-### Building intelligent systems, privacy-first software, and polished products.
-
-<p>
-  <img src="https://komarev.com/ghpvc/?username=Banisher2005&style=flat-square&color=1f6feb"/>
-  <img src="https://img.shields.io/github/followers/Banisher2005?style=flat-square"/>
-  <img src="https://img.shields.io/github/stars/Banisher2005?style=flat-square"/>
-  <img src="https://img.shields.io/github/commit-activity/m/Banisher2005/Banisher2005?style=flat-square"/>
-</p>
-
-<p>
-  <a href="https://github.com/Banisher2005">GitHub</a> •
-  <a href="https://www.linkedin.com/in/abhinav-kumar-554b65334/">LinkedIn</a> •
-  <a href="mailto:abhinavsanjeev47@gmail.com">Email</a>
-</p>
-
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/hero-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/hero-light.svg" />
+    <img alt="Abhinav Kumar — Systems and AI Engineering" src="./assets/hero-dark.svg" width="100%" />
+  </picture>
 </div>
+
+<br />
+
+### Selected Work
+
+#### Systems & Desktop
+
+| Project | Summary | Stack |
+| :--- | :--- | :--- |
+| **[Banix](https://github.com/Banisher2005/Banix)** | Simultaneous multi-device Windows audio router (up to 14 outputs with per-device sync delay), one-click app-to-mic routing, and real-time voice clarity studio without unsigned kernel drivers. | `C++` `Windows Audio` |
+| **[BanDrop](https://github.com/Banisher2005/BanDrop)** | Direct iPhone-to-Windows file streaming over local Wi-Fi (`axum`, `mdns-sd`, QR session auth) or pure-Rust USB AFC (`rusbmux`, `idevice`), with zero iTunes dependency. | `Rust` `Tauri 2` `TypeScript` |
+| **[BandwidthX](https://github.com/Banisher2005/BandwidthX)** | Real-time Windows traffic monitor, per-application WFP ALE firewall, and exclusive bandwidth mode backed by a `LocalSystem` Windows service. | `Rust` `Tauri 2` `WFP` |
+| **[Sentinel](https://github.com/Banisher2005/Sentinel)** | Native Windows system utility combining multi-source app discovery and uninstallation, cache sweeping, registry hive inspection, and live `sysinfo` hardware telemetry. | `Rust` `Tauri 2` `SQLite` |
+
+#### AI Systems & Research
+
+| Project | Summary | Stack |
+| :--- | :--- | :--- |
+| **[AVY](https://github.com/Banisher2005/AVY)** | Voice-first streaming live RAG system (Samsung PRISM GenAI) with speculative pre-endpoint retrieval, compound query decomposition, evidence fusion, and late-evidence refinement. | `Python` `Streaming RAG` |
+| **[AMSRAN-GF](https://github.com/Banisher2005/Arrhythmia-Early-Prediction)** | Patient-independent ECG classification and early arrhythmia prediction using multi-scale residual CNNs, gated feature fusion, BiLSTM temporal modeling, and attention on MIT-BIH. | `Python` `PyTorch` |
+| **[Exoplanet XAI (SQ-HMA)](https://github.com/Banisher2005/Hybrid-Machine-Learning-and-Explainable-AI-Framework-for-Exoplanet-Detection-and-Classification)** | Hybrid ML and explainable AI framework aligning 1D CNN embeddings on phase-folded NASA Kepler light curves with tabular baselines via a FIFO embedding queue. | `Python` `PyTorch` `XGBoost` |
+
+<sub>Other builds: <a href="https://github.com/Banisher2005/avi">AVI</a> (local Linux terminal AI assistant) &middot; <a href="https://github.com/Banisher2005/VEIL">VEIL</a> (privacy-first Electron browser) &middot; <a href="https://github.com/Banisher2005/Finora">Finora</a> (offline-first Flutter finance tracker) &middot; <a href="https://github.com/Banisher2005/Glance">Glance</a> (second-screen dashboard) &middot; <a href="https://github.com/Banisher2005?tab=repositories">All repositories</a></sub>
 
 ---
 
-## 👋 About Me
+### Stack
 
-```yaml
-name: Abhinav Kumar
-alias: Banisher
-education: B.Tech CSE @ SRM Institute of Science and Technology
-
-focus:
-  - Artificial Intelligence & Machine Learning
-  - Systems & Developer Tools
-  - Full Stack Product Engineering
-  - Privacy-first Computing
-  - Human-Centered Interfaces
-
-currently_building:
-  - AVI — fast local AI terminal assistant
-  - Chrono — AI-powered personal time operating system
-  - VEIL — privacy-focused browser prototype
-  - AI/ML research for ECG arrhythmia prediction
-
-principle: "Build useful things. Make them fast. Keep the human in control."
+```text
+systems    Rust · C++ · Tauri 2 · Windows Services (WFP / Audio) · Linux
+ai / ml    Python · PyTorch · TensorFlow · XGBoost · Ollama · RAG Pipelines
+web / app  TypeScript · React · Next.js · Node.js · Electron · Flutter
+data       SQLite · PostgreSQL · Supabase · MySQL · MongoDB
 ```
 
 ---
 
-## 🧠 What I Build
-
-I like working at the intersection of **AI, software systems, and product design** — taking an idea from architecture and experimentation to a usable application.
-
-My recent work spans local AI agents, productivity systems, desktop software, privacy-focused browsing, finance applications, and deep-learning research.
-
----
-
-## ⚡ Featured Projects
-
-<table>
-<tr>
-<td width="50%">
-
-### 🤖 [AVI](https://github.com/Banisher2005/avi)
-**Fast Local AI Terminal Assistant**
-
-A Linux-first, local AI assistant powered by Ollama. Includes deterministic system fast-paths, read-only system/Git/filesystem tools, lazy context awareness, interactive REPL, GTK4 popup support, desktop actions, and explicit safety controls.
-
-`Python` `Ollama` `Linux` `LLM Tools`
-
-</td>
-<td width="50%">
-
-### ⏱️ [Chrono](https://github.com/Banisher2005/Chrono)
-**AI-Powered Personal Time Operating System**
-
-A productivity platform combining tasks, calendars, focus sessions, AI command workflows, productivity analytics, public profiles, and PWA support into one intelligent timeline.
-
-`Next.js` `TypeScript` `Supabase` `Gemini` `Zustand`
-
-</td>
-</tr>
-<tr>
-<td width="50%">
-
-### 🛡️ [VEIL](https://github.com/Banisher2005/VEIL)
-**Privacy-Focused Browser MVP**
-
-An Electron browser prototype built around workspaces, low-RAM tab hibernation, split panes, Glance peek links, network-level ad/tracker blocking, redirect protection, and keyboard-first navigation.
-
-`Electron` `Chromium` `JavaScript` `Privacy`
-
-</td>
-<td width="50%">
-
-### ❤️ [Arrhythmia Early Prediction](https://github.com/Banisher2005/Arrhythmia-Early-Prediction)
-**Deep Learning for ECG Analysis**
-
-Research-oriented work on patient-independent ECG classification and early arrhythmia prediction using multi-scale residual CNNs, gated feature fusion, BiLSTM temporal modeling, and attention mechanisms.
-
-`Python` `PyTorch` `Deep Learning` `ECG`
-
-</td>
-</tr>
-<tr>
-<td width="50%">
-
-### 💰 [Finora](https://github.com/Banisher2005/Finora)
-**Offline-First Personal Finance Tracker**
-
-A private finance application with local storage, biometric app lock, Indian number formatting, analytics, PDF reports, multi-account support, loan tracking, and backup/import workflows.
-
-`Flutter` `Dart` `Hive` `Provider`
-
-</td>
-<td width="50%">
-
-### 👀 [Glance](https://github.com/Banisher2005/Glance)
-**Ambient Second-Screen Dashboard**
-
-A premium dashboard for spare displays, designed for always-on information such as time, weather, quotes, calendar, now-playing, tasks, and productivity modes.
-
-`Electron` `React` `TypeScript` `Vite` `Zustand`
-
-</td>
-</tr>
-<tr>
-<td width="50%">
-
-### ⌨️ [TypeTester](https://github.com/Banisher2005/typetester)
-**Minimalist Typing Speed Test**
-
-A MonkeyType-style typing experience with multiple modes, difficulty levels, punctuation/numbers, live WPM and accuracy, personal bests, themes, sound feedback, and keyboard shortcuts.
-
-`Next.js` `TypeScript` `Tailwind CSS`
-
-</td>
-<td width="50%">
-
-### 🖥️ [Standby-Canvas](https://github.com/Banisher2005/Standby-Canvas)
-**Lightweight Android Tablet Dashboard**
-
-A customizable second-screen dashboard built with pure Java and custom Canvas rendering, keeping the runtime intentionally lightweight.
-
-`Java` `Android` `Canvas`
-
-</td>
-</tr>
-</table>
-
----
-
-## 🧰 Tech Stack
+### Live Telemetry
 
 <div align="center">
-
-<img src="https://skillicons.dev/icons?i=python,java,cpp,javascript,typescript,dart,react,nextjs,nodejs,flutter,tensorflow,pytorch,linux,electron,git,github,vscode,mysql,mongodb,firebase,supabase,tailwind&perline=11" />
-
-</div>
-
-### Areas of Experience
-
-| Area | Technologies / Tools |
-|---|---|
-| **AI / ML** | Python, PyTorch, TensorFlow, Ollama, Gemini, deep learning, NLP |
-| **Frontend** | React, Next.js, TypeScript, JavaScript, Tailwind CSS, Vite |
-| **Backend / Data** | Node.js, Supabase, Firebase, MySQL, MongoDB, Hive |
-| **Desktop** | Electron, GTK4, Linux tooling, system integrations |
-| **Mobile** | Flutter, Dart, Android, Java |
-| **Engineering** | Git, GitHub, CI/CD, system design, testing, CLI development |
-
----
-
-## 🚀 Current Direction
-
-I’m currently focused on building software that combines **local intelligence, strong system architecture, and thoughtful UX**.
-
-Recent engineering themes include:
-
-- **Local AI agents:** low-latency inference, tool calling, context awareness, and safe command execution.
-- **AI-powered products:** turning natural-language intent into structured actions while preserving user control.
-- **Research:** experimenting with deep-learning architectures for biomedical time-series data.
-- **Privacy-first software:** reducing unnecessary telemetry and giving users more control over their data and environment.
-- **Performance:** fast startup paths, lightweight runtimes, and minimizing unnecessary model/context overhead.
-
----
-
-## 📊 GitHub Statistics
-
-<div align="center">
-
-<img width="95%" src="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=Banisher2005&theme=tokyonight"/>
-
-<br><br>
-
-<img height="180" src="https://github-profile-summary-cards.vercel.app/api/cards/stats?username=Banisher2005&theme=tokyonight"/>
-<img height="180" src="https://github-profile-summary-cards.vercel.app/api/cards/repos-per-language?username=Banisher2005&theme=tokyonight"/>
-
-<br><br>
-
-<img width="60%" src="https://streak-stats.demolab.com?user=Banisher2005&theme=tokyonight&hide_border=true"/>
-
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/telemetry-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/telemetry-light.svg" />
+    <img alt="Banisher2005 Live GitHub Telemetry" src="./assets/telemetry-dark.svg" width="100%" />
+  </picture>
 </div>
 
 ---
 
-## 🌐 Explore More
+### Recent Activity
 
-Some of the other work across my GitHub includes **SRM Desk**, **SRM Browser**, **Explainable-GAN**, **LYFTR**, **Sentinel**, **Odysseus**, **ParcelHub**, and smaller experiments in AI, apps, automation, and systems programming.
+<!-- ACTIVITY:START -->
+| Date | Commit | Repository | Summary |
+| :--- | :--- | :--- | :--- |
+| `2026-12-16` | [`ac64c0d`](https://github.com/Banisher2005/Sentinel/commit/ac64c0db8a0059618ed326f205abb76e13382765) | [Sentinel](https://github.com/Banisher2005/Sentinel) | feat: add native Acrylic frosted theme, plain-English UI with For... |
+| `2026-12-16` | [`9bb7da8`](https://github.com/Banisher2005/Banix/commit/9bb7da85533a7c6ec24cdcf4bb6890bca0392c27) | [Banix](https://github.com/Banisher2005/Banix) | style(ui,web): unify 232deg design system, scroll-tied shaders... |
+| `2026-12-15` | [`e6ce064`](https://github.com/Banisher2005/Hybrid-Machine-Learning-and-Explainable-AI-Framework-for-Exoplanet-Detection-and-Classification/commit/e6ce064dbba31c1df35022742f0f67db02d439e3) | [Exoplanet-XAI](https://github.com/Banisher2005/Hybrid-Machine-Learning-and-Explainable-AI-Framework-for-Exoplanet-Detection-and-Classification) | Complete Phases 4-8 (4000 light curves, 1D CNN, Queue/Stack SQ-HMA... |
+| `2026-12-14` | [`e350598`](https://github.com/Banisher2005/BanDrop/commit/e350598b7db3fbaa35b22e382da66ae4441f47e4) | [BanDrop](https://github.com/Banisher2005/BanDrop) | feat: implement PhoneBridge Windows iPhone-to-PC streaming app |
+| `2026-11-29` | [`83f4c09`](https://github.com/Banisher2005/BandwidthX/commit/83f4c0920a31bf10f4f8372b2b24f91f33ecd6d7) | [BandwidthX](https://github.com/Banisher2005/BandwidthX) | docs: add SECURITY.md, COMPONENT_NOTES.md, and update... |
+| `2026-11-12` | [`dfc31a8`](https://github.com/Banisher2005/Team-20-PS-4/commit/dfc31a8733d374b5c500d29ca36b0928e80170c3) | [Team-20-PS-4](https://github.com/Banisher2005/Team-20-PS-4) | fix(chat): readable "Tools used", fix steps and prompts in dark theme |
 
-→ **[Explore all repositories](https://github.com/Banisher2005?tab=repositories)**
-
----
-
-## 🤝 Connect
-
-<div align="center">
-
-<a href="https://github.com/Banisher2005">
-  <img src="https://img.shields.io/badge/GitHub-Banisher2005-181717?style=for-the-badge&logo=github"/>
-</a>
-<a href="https://www.linkedin.com/in/abhinav-kumar-554b65334/">
-  <img src="https://img.shields.io/badge/LinkedIn-Abhinav%20Kumar-0A66C2?style=for-the-badge&logo=linkedin"/>
-</a>
-<a href="mailto:abhinavsanjeev47@gmail.com">
-  <img src="https://img.shields.io/badge/Email-abhinavsanjeev47%40gmail.com-EA4335?style=for-the-badge&logo=gmail&logoColor=white"/>
-</a>
-
-</div>
+<sub>Last synced automatically via GitHub Actions: <code>2026-12-16 15:49 UTC</code></sub>
+<!-- ACTIVITY:END -->
 
 ---
 
-<div align="center">
-
-### Building at the edge of AI, systems, and product engineering.
-
-> **Turning research into products and ideas into impact.**
-
-</div>
+<p align="center">
+  <a href="https://github.com/Banisher2005">github.com/Banisher2005</a> &nbsp;&middot;&nbsp;
+  <a href="https://www.linkedin.com/in/abhinav-kumar-554b65334/">linkedin.com/in/abhinav-kumar</a> &nbsp;&middot;&nbsp;
+  <a href="mailto:abhinavsanjeev47@gmail.com">abhinavsanjeev47@gmail.com</a>
+</p>
